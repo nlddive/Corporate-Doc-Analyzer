@@ -1,67 +1,44 @@
-# Corporate Document Analyzer & AI Assistant (RAG System)
+# Corporate Document Analyzer & AI Assistant (RAG)
 
-A lightweight tool for indexing and analyzing corporate documents using retrieval-augmented generation (RAG). This project combines PDF processing, embedding storage, and an AI assistant interface to help users query and explore corporate documents.
+An intelligent, local multi-agent document analysis dashboard built using **Streamlit**, **pypdf**, and **Ollama**. This application enables users to upload complex PDF documents, extract text data, and perform targeted, localized smart retrieval context checking using Microsoft's **Phi-3** Small Language Model (SLM).
 
 ## Features
+- **Local Privacy**: Runs 100% locally on your machine via Ollama (No API keys or cloud exposure).
+- **Smart Chunk Retrieval**: Dynamically parses documents into overlapping semantic chunks and matches context matching scores to prevent context window overflow.
+- **Dual-Column Layout**: Preview extracted source text on the left while talking to your AI Assistant on the right.
 
-- Process PDF documents for analysis
-- Build searchable embeddings for document retrieval
-- Provide AI-assisted answers with context from corporate documents
-- Simple local setup with Streamlit for UI and ChromaDB for vector storage
+## Tech Stack
+- **Frontend/UI**: Streamlit
+- **PDF Parser**: pypdf
+- **Local Inference Engine**: Ollama
+- **AI Model**: Phi-3 (3.8B parameters, 128k context window support)
 
-## Requirements
+## Installation & Setup
 
-- Python 3.10+ recommended
-- `pypdf`
-- `streamlit`
-- `semantic-kernel`
-- `chromadb`
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd Corporate-Doc-Analyzer
+   ```
 
-## Installation
+2. **Download and run Phi-3 locally:**
+   Make sure [Ollama](https://ollama.com) is installed on your system, then pull the model using your terminal:
+   ```bash
+   ollama run phi3
+   ```
+   *(Type `/bye` once the model has successfully downloaded to return to your normal terminal).*
 
-1. Clone this repository or open it locally.
-2. Create and activate a Python virtual environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-3. Install dependencies:
-
-```powershell
-pip install -r requirements.txt
-```
+3. **Install Python dependencies:**
+   ```bash
+   py -m pip install streamlit pypdf ollama
+   ```
 
 ## Usage
 
-The current repository includes `core_logic.py` as the main processing module.
-
-If a Streamlit app is available, run:
-
-```powershell
-streamlit run core_logic.py
+Launch the intelligent dashboard web server directly using your Python launcher:
+```bash
+py -m streamlit run app.py
 ```
 
-Otherwise, use `core_logic.py` from your own script to:
+Upload your target `.pdf` file in the left panel and start querying your documents directly inside the AI Assistant tab!
 
-- load PDFs
-- create document embeddings
-- query the vector store
-- generate AI-assisted answers from retrieved document context
-
-## Project Structure
-
-- `core_logic.py` - main analysis and assistant logic
-- `requirements.txt` - Python dependencies
-- `README.md` - project overview and setup instructions
-
-## Notes
-
-- Update `core_logic.py` with your document ingestion and RAG workflow.
-- Ensure document sources are accessible and compatible with `pypdf`.
-- Customize the assistant prompt and embedding setup as needed.
-
-## License
-
-Use this repository and adapt it for internal corporate analysis workflows.
